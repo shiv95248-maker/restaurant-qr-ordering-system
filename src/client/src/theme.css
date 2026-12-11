@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  /* 2026 premium restaurant palette: warm saffron, deep green, rich red,
+     cream paper, dark charcoal ink. */
+  --bg: #faf5ec;
+  --surface: #fffdf8;
+  --surface-alt: #f3e9d5;
+  --text: #211a13;
+  --dim: #7d6f5c;
+  --border: #eadfc6;
+  --accent: #e8871e;
+  --accent-deep: #bc5808;
+  --on-accent: #211a13;
+  --green: #1e5c3a;
+  --green-deep: #143d27;
+  --ok: #1f7a43;
+  --ok-bg: #e0efe1;
+  --bad: #b3352b;
+  --bad-bg: #f9e6e1;
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16120e;
+    --surface: #231c15;
+    --surface-alt: #2f2519;
+    --text: #f7efe1;
+    --dim: #b3a28a;
+    --border: #40331f;
+    --accent: #f59d2e;
+    --accent-deep: #f7b45c;
+    --on-accent: #211a13;
+    --green: #2e7d4f;
+    --green-deep: #1d4a30;
+    --ok: #74d38f;
+    --ok-bg: #1d3320;
+    --bad: #ff8a7a;
+    --bad-bg: #3d201b;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Soft, warm, premium card shadows (richer than the default utility). */
+.shadow-sm {
+  box-shadow:
+    0 12px 32px -14px rgb(84 52 10 / 0.22),
+    0 2px 6px rgb(84 52 10 / 0.06);
+}
+.shadow-lg {
+  box-shadow:
+    0 22px 44px -14px rgb(84 52 10 / 0.32),
+    0 4px 10px rgb(84 52 10 / 0.08);
+}
+
+/* New-order alert banner: flashes between rich red and saffron. */
+@keyframes alertflash {
+  0%,
+  100% {
+    background-color: #b3352b;
+  }
+  50% {
+    background-color: #e8871e;
+  }
+}
+.alert-flash {
+  animation: alertflash 0.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .alert-flash {
+    animation: none;
+    background-color: #b3352b;
+  }
+}
+
+/* Print: only the QR print area is visible, so table QR cards print clean. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+  }
+}
